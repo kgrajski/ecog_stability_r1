@@ -65,9 +65,12 @@ def main():
     # Cross-platform path configuration
     from src.utils.paths import get_project_root, get_model_paths  # noqa: E402
     
-    # HARD-CODED PATHS: Data from original ecog_stability, outputs to ecog_stability_r1
-    base_dir = get_project_root()  # ecog_stability_r1 location
-    original_data_dir = "/Users/kag/OneDrive - nurosci.com/Development/Projects/ecog_stability/data/processed/angrick_hglp"  # Original data
+    base_dir = get_project_root()  # ecog_stability_r1 location (auto-detected)
+    
+    # HARD-CODED: Change this line when moving to AWS
+    data_dir = "/Users/kag/OneDrive - nurosci.com/Development/Projects/ecog_stability/data"  # Mac
+    # data_dir = "/home/ubuntu/ecog_stability/data"  # AWS (uncomment when needed)
+    
     model_paths = get_model_paths(f"{exp_type}_ventral_pcorr", base_dir)
 
     # EXPERIMENT PAIRS CONFIGURATION (correct vs permuted labels)
@@ -75,12 +78,12 @@ def main():
         {
             "name": "correct_labels",
             "experiment_id": "exp_20250831_143158_340353_pid2507343_2969",  # EXP2 correct labels experiment
-            "dataset_cache_path": os.path.join(original_data_dir, "trial_data", "study_dataset_cache_ventral_partial_correlation_matrix_SRT.pkl")
+            "dataset_cache_path": os.path.join(data_dir, "processed/angrick_hglp/trial_data", "study_dataset_cache_ventral_partial_correlation_matrix_SRT.pkl")
         },
         {
             "name": "permuted_labels", 
             "experiment_id": "exp_20250831_143522_011685_pid2507343_9874",  # EXP2 permuted labels experiment
-            "dataset_cache_path": os.path.join(original_data_dir, "trial_data", "study_dataset_cache_ventral_partial_correlation_matrix_SRT_permuted.pkl")
+            "dataset_cache_path": os.path.join(data_dir, "processed/angrick_hglp/trial_data", "study_dataset_cache_ventral_partial_correlation_matrix_SRT_permuted.pkl")
         }
     ]
 
