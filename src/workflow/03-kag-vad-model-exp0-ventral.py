@@ -81,12 +81,13 @@ def main():
     # Add import for cross-platform paths
     from src.utils.paths import get_project_root  # noqa: E402
     
-    base_dir = get_project_root()
-    data_dir = os.path.join(base_dir, "data")
+    # HARD-CODED PATHS: Data from original ecog_stability, outputs to ecog_stability_r1
+    base_dir = get_project_root()  # ecog_stability_r1 location
+    data_dir = "/Users/kag/OneDrive - nurosci.com/Development/Projects/ecog_stability/data"  # Original data
     etl_dir = os.path.join(
         data_dir, "processed/angrick_hglp/trial_data"
     )
-    out_dir = os.path.join(base_dir, "models", "exp0_ventral")  # Separate output directory
+    out_dir = os.path.join(base_dir, "models", "exp0_ventral")  # New repo outputs
 
     os.makedirs(out_dir, exist_ok=True)
     print(f"ETL Directory: {etl_dir}")
