@@ -79,11 +79,11 @@ def main():
     # Directory setup
     #
     # Add import for cross-platform paths
-    from src.utils.paths import get_project_root  # noqa: E402
+    from src.utils.paths import get_project_root, get_data_root  # noqa: E402
     
-    # HARD-CODED PATHS: Data from original ecog_stability, outputs to ecog_stability_r1
-    base_dir = get_project_root()  # ecog_stability_r1 location
-    data_dir = "/Users/kag/OneDrive - nurosci.com/Development/Projects/ecog_stability/data"  # Original data
+    # AUTO-DETECTED PATHS: Works on Mac and AWS
+    base_dir = get_project_root()  # ecog_stability_r1 location (auto-detected)
+    data_dir = get_data_root()  # ecog_stability/data location (sibling repo, auto-detected)
     etl_dir = os.path.join(
         data_dir, "processed/angrick_hglp/trial_data"
     )
@@ -98,7 +98,7 @@ def main():
     #
 
     # 🎯 TASK FILTERING CONFIGURATION
-    task_filter = "KRT"  # Options: "KRT", "SRT", or None for all tasks
+    task_filter = "SRT"  # Options: "KRT", "SRT", or None for all tasks
     # task_filter = "KRT"  # Uncomment for KRT-only experiments (1920 trials)
     # task_filter = "SRT"  # Uncomment for SRT-only experiments (780 trials)
 
@@ -109,7 +109,7 @@ def main():
     # 🏆 CHAMPION HYPERPARAMETERS from Ray Tune Overnight Run (EXP0-VENTRAL)
     # F1-Score: 0.9038, Test Accuracy: 94.20%, Best performing configuration
     batch_size = 12  # Champion: Optimal batch size from 256-trial search
-    num_epochs = 100  # Champion: Faster convergence for envelope features
+    num_epochs = 30  # Champion: Faster convergence for envelope features
     learning_rate = 1e-04  # Champion: Optimal LR for envelope features
     truncated_sequence_length = 224  # Champion: Full trial context for maximum accuracy
     base_normalization_method = (
@@ -174,7 +174,7 @@ def main():
             permute_labels=permute_labels,
             permutation_seed=permutation_seed,
             task_filter=task_filter,  # 🆕 Task filtering (KRT/SRT/None)
-            use_vad_overrides=True,  # 🔧 Enable VAD override integration
+            use_vad_overrides=False,  # 🔧 Enable VAD override integration
         )
         
         dataloaders = create_dataloaders(

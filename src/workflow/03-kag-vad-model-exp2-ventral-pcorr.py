@@ -73,11 +73,11 @@ def main():
     # Directory setup
     #
     # Add import for cross-platform paths
-    from src.utils.paths import get_project_root  # noqa: E402
+    from src.utils.paths import get_project_root, get_data_root  # noqa: E402
     
-    # HARD-CODED PATHS: Data from original ecog_stability, outputs to ecog_stability_r1
-    base_dir = get_project_root()  # ecog_stability_r1 location
-    data_dir = "/Users/kag/OneDrive - nurosci.com/Development/Projects/ecog_stability/data"  # Original data
+    # AUTO-DETECTED PATHS: Works on Mac and AWS
+    base_dir = get_project_root()  # ecog_stability_r1 location (auto-detected)
+    data_dir = get_data_root()  # ecog_stability/data location (sibling repo, auto-detected)
     etl_dir = os.path.join(
         data_dir, "processed/angrick_hglp/trial_data"
     )

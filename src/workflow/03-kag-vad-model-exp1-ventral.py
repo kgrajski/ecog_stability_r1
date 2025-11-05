@@ -71,11 +71,11 @@ def main():
     # Directory setup
     #
     # Add import for cross-platform paths
-    from src.utils.paths import get_project_root  # noqa: E402
+    from src.utils.paths import get_project_root, get_data_root  # noqa: E402
     
-    # HARD-CODED PATHS: Data from original ecog_stability, outputs to ecog_stability_r1
-    base_dir = get_project_root()  # ecog_stability_r1 location
-    data_dir = "/Users/kag/OneDrive - nurosci.com/Development/Projects/ecog_stability/data"  # Original data
+    # AUTO-DETECTED PATHS: Works on Mac and AWS
+    base_dir = get_project_root()  # ecog_stability_r1 location (auto-detected)
+    data_dir = get_data_root()  # ecog_stability/data location (sibling repo, auto-detected)
     etl_dir = os.path.join(
         data_dir, "processed/angrick_hglp/trial_data"
     )
@@ -90,7 +90,7 @@ def main():
     #
 
     # 🎯 TASK FILTERING CONFIGURATION
-    task_filter = "KRT"  # Options: "KRT", "SRT", or None for all tasks
+    task_filter = "SRT"  # Options: "KRT", "SRT", or None for all tasks
     # task_filter = "KRT"  # Uncomment for KRT-only experiments (1920 trials)
     # task_filter = "SRT"  # Uncomment for SRT-only experiments (780 trials)
 
@@ -193,7 +193,7 @@ def main():
             permute_labels=permute_labels,
             permutation_seed=permutation_seed,
             task_filter=task_filter,  # 🆕 Task filtering (KRT/SRT/None)
-            use_vad_overrides=True,  # 🔧 Enable VAD override integration
+            use_vad_overrides=False,  # 🔧 Enable VAD override integration
         )
         dataloaders = create_dataloaders(
             study_dataset=study_dataset, batch_size=batch_size, shuffle=True, num_workers=0

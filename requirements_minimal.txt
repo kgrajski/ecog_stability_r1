@@ -1,0 +1,35 @@
+# Core ML/Data Science packages
+torch==2.7.1
+ray==2.48.0
+scikit-learn==1.7.1
+numpy==2.3.2
+pandas==2.3.1
+scipy==1.16.0
+matplotlib==3.10.3
+seaborn==0.13.2
+
+# Neuroscience specific
+mne==1.10.0
+
+# Jupyter/IPython for development
+jupyter==1.1.1
+ipython==9.4.0
+ipykernel==6.30.0
+jupyterlab==4.4.5
+notebook==7.4.4
+
+# Utilities
+psutil==7.0.0
+tqdm==4.67.1
+pillow==11.3.0
+
+# Experiment tracking
+tensorboardX==2.6.4
+SQLAlchemy==2.0.41
+
+# Statistics
+statsmodels==0.14.5
+
+# Hyperparameter optimization (Ray dependencies)
+optuna==4.4.0
+

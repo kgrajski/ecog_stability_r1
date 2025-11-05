@@ -58,10 +58,28 @@ pip install -e .
 
 ## Data Access
 
-Scripts use hard-coded paths following ecog_stability pattern:
+This repo (`ecog_stability_r1`) uses data from the sibling `ecog_stability` repository:
+
+```
+# Mac structure:
+/Users/kag/Development/Projects/
+├── ecog_stability/          # Data repo (sibling)
+│   └── data/processed/angrick_hglp/trial_data/
+└── ecog_stability_r1/       # Code repo (this one)
+
+# AWS structure:
+/home/ubuntu/
+├── ecog_stability/          # Data repo (sibling)
+│   └── data/processed/angrick_hglp/trial_data/
+└── ecog_stability_r1/       # Code repo (this one)
+```
+
+Scripts auto-detect paths using `get_data_root()`:
 ```python
-base_dir = "/Users/kag/OneDrive - nurosci.com/Development/Projects/ecog_stability_r1"
-data_dir = "/Users/kag/Development/Projects/ecog_stability/data"  # Points to original data
+from src.utils.paths import get_project_root, get_data_root
+
+base_dir = get_project_root()  # ecog_stability_r1 (auto-detected)
+data_dir = get_data_root()     # ecog_stability/data (sibling, auto-detected)
 ```
 
 ## Workflow Scripts
@@ -90,4 +108,5 @@ MIT
 ## Author
 
 kag
+
 

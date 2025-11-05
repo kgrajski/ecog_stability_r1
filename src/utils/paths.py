@@ -1,10 +1,10 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-Cross-platform path utilities for ecog_stability project.
+Cross-platform path utilities for ecog_stability_r1 project.
 
 Provides portable path resolution that works on Mac, AWS Ubuntu, and other platforms.
-Maintains backwards compatibility while enabling flexible deployment.
+Handles both ecog_stability_r1 (code repo) and ecog_stability (data repo) paths.
 
 Author: kag
 Created: 2025-01-31
@@ -16,15 +16,16 @@ from pathlib import Path
 
 def get_project_root():
     """
-    Auto-detect project root directory for cross-platform compatibility.
+    Auto-detect ecog_stability_r1 project root directory for cross-platform compatibility.
     
     Returns project root whether running on:
-    - Mac: /Users/kag/Development/Projects/ecog_stability  
-    - AWS: /home/ubuntu/ecog_stability (or wherever uploaded)
+    - Mac: /Users/kag/Development/Projects/ecog_stability_r1  
+    - Mac (OneDrive): /Users/kag/Library/CloudStorage/OneDrive-nurosci.com/Development/Projects/ecog_stability_r1
+    - AWS: /home/ubuntu/ecog_stability_r1 (or wherever uploaded)
     - Any other platform: intelligently detected
     
     Returns:
-        str: Absolute path to project root directory
+        str: Absolute path to ecog_stability_r1 root directory
     """
     # Method 1: Use the script's location to find project root
     # Walk up from this file until we find the project root
@@ -34,7 +35,7 @@ def get_project_root():
     
     while current_path != current_path.parent:  # Stop at filesystem root
         # Check for project root indicators
-        if (current_path / "src").exists() and (current_path / "data").exists():
+        if (current_path / "src").exists() and (current_path / "setup.py").exists():
             return str(current_path)
         current_path = current_path.parent
     
@@ -46,10 +47,10 @@ def get_project_root():
     
     # Method 3: Platform-specific defaults (backwards compatibility)
     candidate_paths = [
-        "/Users/kag/Development/Projects/ecog_stability",  # Mac
-        "/home/ubuntu/ecog_stability",  # AWS default
-        "/home/ubuntu/Development/Projects/ecog_stability",  # AWS alternative
-        os.path.expanduser("~/ecog_stability"),  # User home fallback
+        "/Users/kag/Development/Projects/ecog_stability_r1",  # Mac
+        "/Users/kag/Library/CloudStorage/OneDrive-nurosci.com/Development/Projects/ecog_stability_r1",  # Mac OneDrive
+        "/home/ubuntu/ecog_stability_r1",  # AWS default
+        os.path.expanduser("~/ecog_stability_r1"),  # User home fallback
     ]
     
     for path in candidate_paths:
@@ -65,7 +66,68 @@ def get_project_root():
     raise RuntimeError(
         f"Could not auto-detect project root directory. "
         f"Please set ECOG_PROJECT_ROOT environment variable or "
-        f"ensure you're running from within the ecog_stability project."
+        f"ensure you're running from within the ecog_stability_r1 project."
+    )
+
+
+def get_data_root():
+    """
+    Auto-detect the ecog_stability data directory (sibling to ecog_stability_r1).
+    
+    The data lives in the original ecog_stability repository, which is a sibling
+    directory to ecog_stability_r1:
+    
+    Mac:
+        /Users/kag/Development/Projects/ecog_stability/data/
+    
+    AWS:
+        /home/ubuntu/ecog_stability/data/
+    
+    Returns:
+        str: Absolute path to ecog_stability/data directory
+    
+    Raises:
+        RuntimeError: If data directory cannot be found
+    """
+    # Method 1: Environment variable override (highest priority)
+    if "ECOG_DATA_ROOT" in os.environ:
+        data_root = os.environ["ECOG_DATA_ROOT"]
+        if os.path.exists(data_root):
+            return data_root
+    
+    # Method 2: Platform-specific defaults (check trial_data exists for validation)
+    candidate_paths = [
+        "/Users/kag/Development/Projects/ecog_stability/data",  # Mac (non-OneDrive)
+        "/home/ubuntu/ecog_stability/data",  # AWS
+        os.path.expanduser("~/Development/Projects/ecog_stability/data"),  # User home
+    ]
+    
+    for path in candidate_paths:
+        # Verify this is the right data directory by checking for trial_data
+        trial_data_path = os.path.join(path, "processed/angrick_hglp/trial_data")
+        if os.path.exists(trial_data_path):
+            return path
+    
+    # Method 3: Find sibling ecog_stability directory (fallback)
+    project_root = Path(get_project_root())
+    parent_dir = project_root.parent
+    
+    # Look for ecog_stability sibling with actual data
+    ecog_stability_dir = parent_dir / "ecog_stability"
+    if ecog_stability_dir.exists():
+        data_dir = ecog_stability_dir / "data"
+        trial_data_path = data_dir / "processed" / "angrick_hglp" / "trial_data"
+        if trial_data_path.exists():
+            return str(data_dir)
+    
+    # If all else fails, raise an error with helpful message
+    raise RuntimeError(
+        f"Could not find ecog_stability data directory with trial_data. "
+        f"Checked locations:\n"
+        f"  - {candidate_paths}\n"
+        f"  - Sibling at {parent_dir / 'ecog_stability'}\n"
+        f"Please set ECOG_DATA_ROOT environment variable or ensure "
+        f"ecog_stability data is available at one of these locations."
     )
 
 

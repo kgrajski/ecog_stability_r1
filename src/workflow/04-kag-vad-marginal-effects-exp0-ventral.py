@@ -62,13 +62,10 @@ def main():
     exp_type = "exp0"
 
     # Cross-platform path configuration
-    from src.utils.paths import get_project_root, get_model_paths  # noqa: E402
+    from src.utils.paths import get_project_root, get_model_paths, get_data_root  # noqa: E402
     
     base_dir = get_project_root()  # ecog_stability_r1 location (auto-detected)
-    
-    # HARD-CODED: Change this line when moving to AWS
-    data_dir = "/Users/kag/OneDrive - nurosci.com/Development/Projects/ecog_stability/data"  # Mac
-    # data_dir = "/home/ubuntu/ecog_stability/data"  # AWS (uncomment when needed)
+    data_dir = get_data_root()  # ecog_stability/data location (sibling repo, auto-detected)
     
     model_paths = get_model_paths(f"{exp_type}_ventral", base_dir)
 
