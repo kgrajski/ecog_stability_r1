@@ -25,6 +25,7 @@ from src.etl.preprocessors.base_preprocessor import (
 )
 from src.etl.preprocessors.basic_preprocessor import BasicPreprocessor
 from src.etl.preprocessors.high_gamma_preprocessor import HighGammaPreprocessor
+from src.etl.preprocessors.low_gamma_preprocessor import LowGammaPreprocessor
 from src.etl.preprocessors.notch_filter_preprocessor import NotchFilterPreprocessor
 
 __all__ = [
@@ -32,6 +33,7 @@ __all__ = [
     "BasicPreprocessor",
     "NotchFilterPreprocessor",
     "HighGammaPreprocessor",
+    "LowGammaPreprocessor",
     "create_preprocessor",
     "get_available_preprocessors",
 ]

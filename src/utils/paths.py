@@ -152,8 +152,16 @@ def get_data_paths(project_root=None):
     
     return {
         'raw_data': os.path.join(project_root, "data", "raw", "angrick"),
+        
+        # High-gamma paths (HGLP from ecog_stability, read-only)
         'interim_data': os.path.join(project_root, "data", "interim", "angrick_hglp"),
         'processed_data': os.path.join(project_root, "data", "processed", "angrick_hglp"),
+        
+        # Low-gamma paths (LGLP local to r1)
+        'interim_lglp': os.path.join(project_root, "data", "interim", "angrick_lglp"),
+        'processed_lglp': os.path.join(project_root, "data", "processed", "angrick_lglp"),
+        
+        # Model and visualization paths
         'models': os.path.join(project_root, "models"),
         'figures': os.path.join(project_root, "figures"),
         'models_exp0': os.path.join(project_root, "models", "exp0"),

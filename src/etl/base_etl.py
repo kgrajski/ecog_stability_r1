@@ -728,8 +728,8 @@ class UnifiedTaskETL:
         """Dispatcher for matrix computation - supports independent covariance/correlation and partial correlation paths."""
         
         # Configuration flags for matrix computation paths
-        compute_covariance_correlation = False      # DISABLED - CPU bottleneck
-        compute_partial_correlation = True          # ENABLED - Full 128-electrode partial correlation  
+        compute_covariance_correlation = True      # DISABLED - CPU bottleneck
+        compute_partial_correlation = False          # ENABLED - Full 128-electrode partial correlation  
         compute_ventral_partial_correlation = False # DISABLED - Focus on full matrices for timing test
         
         # Common preprocessing: prepare electrode-ordered signal data

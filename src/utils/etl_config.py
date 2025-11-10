@@ -289,3 +289,96 @@ def display_etl_config(config):
     print(f"\n{format_config_for_display(config['preprocessing_config'], 'Preprocessing')}")
     print(f"{format_config_for_display(config['feature_extraction_config'], 'Feature Extraction')}")
     print(f"{format_config_for_display(config['bad_channel_config'], 'Bad Channel Detection')}")
+
+
+def get_lglp_production_config():
+    """
+    Get production configuration for LGLP (low-gamma) processing: LGLP envelope + LG-C + LG-PC.
+    Processes all tasks and sessions with low-gamma band (30-55Hz).
+    
+    Returns:
+        dict: ETL configuration for full LGLP dataset processing
+    """
+    project_dir = get_project_root()
+    
+    return {
+        # Directory configuration - parallel to HGLP
+        'project_dir': project_dir,
+        'interim_dir': os.path.join(project_dir, "data/interim/angrick_lglp"),
+        'processed_dir': os.path.join(project_dir, "data/processed/angrick_lglp"),
+        
+        # ETL processing configuration
+        'preprocessing_method': "low_gamma",  # Factory key for LowGammaPreprocessor
+        'feature_extraction_method': "envelope",
+        
+        # Trial window configuration (in milliseconds)
+        'pre_stimulus_offset_ms': 144,
+        'trial_duration_ms': 1000 + 144 * 12,
+        
+        # Process everything (all tasks, sessions, stimuli, repetitions)
+        'session_dates_subset': None,
+        'tasks_filter': None,
+        'blocks_filter': None,
+        'stimuli_subset': None,
+        'repetitions_subset': None,
+        
+        # Low-gamma preprocessing configuration
+        'preprocessing_config': {
+            "apply_zero_mean": True,
+            "bandpass_low": 30.0,   # Low-gamma band
+            "bandpass_high": 55.0,  # Low-gamma band
+            "bandpass_order": 4,
+            "enable_notch_60hz": True,  # 60Hz notch for low-gamma (vs 120Hz for high-gamma)
+            "notch_bandwidth": 4.0,     # ±2 Hz → 58-62 Hz rejection
+            "notch_order": 4,
+        },
+        
+        # Feature extraction config (identical to HGLP)
+        'feature_extraction_config': {
+            "window_length": 48,
+            "overlap_ratio": 0.75,
+            "envelope_method": "hilbert",
+            "smoothing_window": None,
+            "log_transform": True,
+            "enable_vad_labeling": True,
+            "vad_threshold_k": 1.5,
+            "valid_trial_buffer_windows": 3,
+        },
+        
+        # Bad channel detection and imputation (identical to HGLP)
+        'bad_channel_config': {
+            "constant_std_threshold": 1e-6,
+            "amplitude_outlier_factor": 10.0,
+            "zero_signal_threshold": 1e-9,
+            "enable_constant_detection": True,
+            "enable_amplitude_detection": True,
+            "enable_zero_detection": True,
+            "enable_imputation": True,
+            "imputation_method": "simple_average",
+            "max_imputation_distance": 1,
+            "min_neighbors_required": 2,
+        },
+        
+        'create_debug_plots': True,
+    }
+
+
+def get_lglp_test_config():
+    """
+    Get test configuration for LGLP: quick test with BAH stimulus only.
+    
+    Returns:
+        dict: ETL configuration for LGLP testing
+    """
+    config = get_lglp_production_config()
+    
+    # Override for quick test
+    config.update({
+        'session_dates_subset': ["2022_09_22"],
+        'tasks_filter': ["SRT"],
+        'blocks_filter': ["01"],
+        'stimuli_subset': ["BAH"],
+        'repetitions_subset': [1, 2],
+    })
+    
+    return config
